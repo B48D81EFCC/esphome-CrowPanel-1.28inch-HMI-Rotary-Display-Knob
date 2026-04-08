@@ -7,9 +7,9 @@ esphome:
     board_build.flash_mode: dio
   on_boot:
     then:
-      - output.turn_off: gpio40_indicator_led_power
+      - output.turn_on: gpio40_power_supply_indicator_led_power
       - output.turn_on: gpio46_screen_backlight_power
-      - output.turn_on: gpio1_screen_power
+      - output.turn_on: gpio01_screen_power
       - light.turn_on:
           id: screen_backlight
           brightness: 1
@@ -53,12 +53,12 @@ i2c:
 
 output:
   - platform: gpio
-    id: gpio40_indicator_led_power
+    id: gpio40_power_supply_indicator_led_power
     inverted: true
     pin: GPIO40
 
   - platform: gpio
-    id: gpio1_screen_power
+    id: gpio01_screen_power
     pin: GPIO1
 
   - platform: ledc
@@ -161,6 +161,18 @@ lvgl:
             align: CENTER
             text: ''
         - arc:
+            knob:
+              border_width: 10
+              border_color: blue
+            indicator:
+              border_width: 10
+              border_color: red
+            pressed:
+              border_width: 10
+              border_color: yellow
+            focused:
+              border_width: 10
+              border_color: green
             align: CENTER
             width: 80%
             height: 80%
